@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAO Framework — Brain Attention Optimization</title>
+<meta name="description" content="Brain Attention Optimization (BAO) is the discipline of engineering how content acquires, holds, and deepens human attention — turning visibility into memory.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0D0D0D;
+    --ink-muted: #555550;
+    --ink-faint: #999990;
+    --paper: #F7F6F2;
+    --paper-warm: #EEEAE0;
+    --accent: #1A1A2E;
+    --pulse: #C8441A;
+    --pulse-light: #F2E8E3;
+    --border: rgba(13,13,13,0.12);
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--pulse); }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--ink-muted);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* SECTIONS */
+  section { padding: 6rem 2rem; max-width: 780px; margin: 0 auto; }
+
+  /* HERO */
+  .hero {
+    padding-top: 10rem;
+    padding-bottom: 5rem;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--pulse);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--pulse);
+  }
+  .hero-sub {
+    font-size: 1.125rem;
+    color: var(--ink-muted);
+    max-width: 560px;
+    line-height: 1.75;
+    margin-bottom: 3rem;
+  }
+  .hero-divider {
+    width: 48px; height: 2px;
+    background: var(--pulse);
+    margin-bottom: 3rem;
+  }
+
+  /* EVOLUTION LADDER */
+  .ladder { margin: 3rem 0; }
+  .ladder-item {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .ladder-item:first-child { border-top: 1px solid var(--border); }
+  .ladder-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    min-width: 48px;
+  }
+  .ladder-name {
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--ink);
+    min-width: 200px;
+  }
+  .ladder-desc {
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+  .ladder-item.bao .ladder-tag { color: var(--pulse); }
+  .ladder-item.bao .ladder-name { color: var(--pulse); }
+  .ladder-item.bao .ladder-desc { color: var(--ink); font-weight: 500; }
+
+  /* DEFINITION BLOCK */
+  .definition {
+    background: var(--accent);
+    color: #F7F6F2;
+    border-radius: 4px;
+    padding: 3rem;
+    margin: 3rem 0;
+  }
+  .definition-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(247,246,242,0.4);
+    margin-bottom: 1.25rem;
+  }
+  .definition p {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    line-height: 1.5;
+    color: #F7F6F2;
+  }
+  .definition p em { color: #E87A55; font-style: italic; }
+
+  /* SECTION HEADING */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 1.5rem;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  p { color: var(--ink-muted); margin-bottom: 1rem; }
+  p strong { color: var(--ink); font-weight: 500; }
+
+  /* FUNNEL */
+  .funnel {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 2.5rem 0;
+    position: relative;
+  }
+  .funnel-step {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    position: relative;
+  }
+  .funnel-step:first-child { border-radius: 4px 4px 0 0; }
+  .funnel-step:last-child { border-bottom: 1px solid var(--border); border-radius: 0 0 4px 4px; }
+  .funnel-step.highlight {
+    background: var(--pulse-light);
+    border-color: var(--pulse);
+    border-bottom: 1px solid var(--pulse);
+    margin-top: -1px;
+  }
+  .funnel-arrow {
+    font-size: 11px;
+    color: var(--ink-faint);
+    min-width: 16px;
+  }
+  .funnel-word {
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--ink);
+    min-width: 120px;
+  }
+  .funnel-step.highlight .funnel-word { color: var(--pulse); }
+  .funnel-note {
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .funnel-step.highlight .funnel-note { color: var(--ink); }
+
+  /* QUESTIONS GRID */
+  .q-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 2.5rem 0;
+  }
+  .q-card {
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: white;
+  }
+  .q-card-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.75rem;
+  }
+  .q-card p {
+    font-size: 14px;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.5;
+  }
+  .q-card.old .q-card-label { color: var(--ink-faint); }
+  .q-card.new { border-color: var(--pulse); background: var(--pulse-light); }
+  .q-card.new .q-card-label { color: var(--pulse); }
+  .q-card.new p { color: var(--ink); }
+
+  /* RESOURCES */
+  .resources-list {
+    list-style: none;
+    margin: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .resources-list li {
+    border-bottom: 1px solid var(--border);
+  }
+  .resources-list li:first-child { border-top: 1px solid var(--border); }
+  .resources-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 0;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 15px;
+    transition: color 0.2s;
+    gap: 1rem;
+  }
+  .resources-list a:hover { color: var(--pulse); }
+  .res-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    min-width: 28px;
+  }
+  .res-title { flex: 1; font-weight: 500; }
+  .res-url {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+  }
+  .res-arrow { color: var(--ink-faint); font-size: 18px; }
+
+  /* DIVIDER */
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 3rem 2rem;
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-brand {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-faint);
+  }
+  .footer-brand strong {
+    color: var(--pulse);
+    font-weight: 500;
+  }
+  .footer-links {
+    display: flex; gap: 1.5rem; list-style: none;
+  }
+  .footer-links a {
+    font-size: 12px;
+    color: var(--ink-faint);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--ink); }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.25rem; }
+    .hero { padding-top: 7rem; }
+    .q-grid { grid-template-columns: 1fr; }
+    .ladder-item { flex-wrap: wrap; gap: 0.5rem; }
+    .ladder-name { min-width: unset; }
+    .definition { padding: 2rem 1.5rem; }
+    footer { flex-direction: column; align-items: flex-start; }
+    .resources-list a { flex-wrap: wrap; }
+    .res-url { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">BAO<span>.</span>framework</a>
+  <ul class="nav-links">
+    <li><a href="#what">What is BAO</a></li>
+    <li><a href="#why">Why BAO</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#resources">Resources</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Brain Attention Optimization</p>
+  <h1>Visibility is not<br><em>memory.</em></h1>
+  <p class="hero-sub">Every marketing discipline spent 30 years solving the same problem: how to get seen. Nobody built one around what happens next.</p>
+  <div class="hero-divider"></div>
+  <div class="ladder reveal" id="what">
+    <div class="ladder-item">
+      <span class="ladder-tag">SEO</span>
+      <span class="ladder-name">Search Engine Optimization</span>
+      <span class="ladder-desc">Content to be Found</span>
+    </div>
+    <div class="ladder-item">
+      <span class="ladder-tag">SMO</span>
+      <span class="ladder-name">Social Media Optimization</span>
+      <span class="ladder-desc">Content to be Shared</span>
+    </div>
+    <div class="ladder-item">
+      <span class="ladder-tag">GEO</span>
+      <span class="ladder-name">Generative Engine Optimization</span>
+      <span class="ladder-desc">Content to be Mentioned</span>
+    </div>
+    <div class="ladder-item bao">
+      <span class="ladder-tag">BAO</span>
+      <span class="ladder-name">Brain Attention Optimization</span>
+      <span class="ladder-desc">Content to be Remembered</span>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- WHAT IS BAO -->
+<section id="why" class="reveal">
+  <p class="section-label">Definition</p>
+  <h2>What is Brain Attention Optimization?</h2>
+  <p>Getting on a screen is an engineering problem. <strong>Staying in a mind is a cognitive one.</strong> BAO is the discipline that bridges the two.</p>
+  <p>SEO, SMO, and GEO are golden bridges — they lead the horse to the river. BAO ensures the horse actually drinks.</p>
+
+  <div class="definition">
+    <p class="definition-label">BAO — Brain Attention Optimization</p>
+    <p>The discipline focused on how content <em>acquires, sustains, and deepens</em> human attention — producing recall, trust, persuasion, conversion, and retention.</p>
+  </div>
+
+  <p>Attention is not a metric. It is the root of every business outcome.</p>
+
+  <div class="funnel">
+    <div class="funnel-step highlight">
+      <span class="funnel-arrow"></span>
+      <span class="funnel-word">Attention</span>
+      <span class="funnel-note">Engineered by BAO</span>
+    </div>
+    <div class="funnel-step">
+      <span class="funnel-arrow">↓</span>
+      <span class="funnel-word">Recall</span>
+      <span class="funnel-note">The brain registers and retains</span>
+    </div>
+    <div class="funnel-step">
+      <span class="funnel-arrow">↓</span>
+      <span class="funnel-word">Trust</span>
+      <span class="funnel-note">Familiarity builds credibility</span>
+    </div>
+    <div class="funnel-step">
+      <span class="funnel-arrow">↓</span>
+      <span class="funnel-word">Persuasion</span>
+      <span class="funnel-note">Belief shifts toward action</span>
+    </div>
+    <div class="funnel-step">
+      <span class="funnel-arrow">↓</span>
+      <span class="funnel-word">Conversion</span>
+      <span class="funnel-note">Intent becomes behavior</span>
+    </div>
+    <div class="funnel-step">
+      <span class="funnel-arrow">↓</span>
+      <span class="funnel-word">Retention</span>
+      <span class="funnel-note">Attention retained long enough builds brands</span>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- WHY BAO -->
+<section id="how" class="reveal">
+  <p class="section-label">The shift</p>
+  <h2>A different set of questions.</h2>
+  <p>Traditional marketing measures what the platform recorded. BAO measures what the brain registered. These are not the same thing.</p>
+
+  <div class="q-grid">
+    <div class="q-card old">
+      <p class="q-card-label">Old Martech Question</p>
+      <p>How many saw this?</p>
+    </div>
+    <div class="q-card new">
+      <p class="q-card-label">BAO Question</p>
+      <p>How many brains registered it?</p>
+    </div>
+    <div class="q-card old">
+      <p class="q-card-label">Old Martech Question</p>
+      <p>What's the CTR?</p>
+    </div>
+    <div class="q-card new">
+      <p class="q-card-label">BAO Question</p>
+      <p>What's the BAO Score?</p>
+    </div>
+    <div class="q-card old">
+      <p class="q-card-label">Old Martech Question</p>
+      <p>Did we reach them?</p>
+    </div>
+    <div class="q-card new">
+      <p class="q-card-label">BAO Question</p>
+      <p>Did we stay in them?</p>
+    </div>
+  </div>
+
+  <p>Impressions don't create revenue. <strong>Memory does.</strong><br>Visibility doesn't create trust. <strong>Memory does.</strong><br>Attention retained long enough to become memory builds brands.</p>
+</section>
+
+<hr>
+
+<!-- RESOURCES -->
+<section id="resources" class="reveal">
+  <p class="section-label">Resources</p>
+  <h2>Learn the BAO Framework.</h2>
+  <p>A growing collection of frameworks, research, and tools to help you practice Brain Attention Optimization.</p>
+
+  <ul class="resources-list">
+    <li>
+      <a href="/what-is-bao">
+        <span class="res-num">01</span>
+        <span class="res-title">What is BAO?</span>
+        <span class="res-url">baoframework.com/what-is-bao</span>
+        <span class="res-arrow">→</span>
+      </a>
+    </li>
+    <li>
+      <a href="/why-bao">
+        <span class="res-num">02</span>
+        <span class="res-title">Why BAO matters now</span>
+        <span class="res-url">baoframework.com/why-bao</span>
+        <span class="res-arrow">→</span>
+      </a>
+    </li>
+    <li>
+      <a href="/when-bao">
+        <span class="res-num">03</span>
+        <span class="res-title">When to apply BAO</span>
+        <span class="res-url">baoframework.com/when-bao</span>
+        <span class="res-arrow">→</span>
+      </a>
+    </li>
+    <li>
+      <a href="/who-needs-bao">
+        <span class="res-num">04</span>
+        <span class="res-title">Who needs BAO?</span>
+        <span class="res-url">baoframework.com/who-needs-bao</span>
+        <span class="res-arrow">→</span>
+      </a>
+    </li>
+    <li>
+      <a href="/where-bao">
+        <span class="res-num">05</span>
+        <span class="res-title">Where BAO applies</span>
+        <span class="res-url">baoframework.com/where-bao</span>
+        <span class="res-arrow">→</span>
+      </a>
+    </li>
+    <li>
+      <a href="/how-bao">
+        <span class="res-num">06</span>
+        <span class="res-title">How to implement BAO</span>
+        <span class="res-url">baoframework.com/how-bao</span>
+        <span class="res-arrow">→</span>
+      </a>
+    </li>
+    <li>
+      <a href="/baoscore">
+        <span class="res-num">07</span>
+        <span class="res-title">BAO Score — measure your content's attention power</span>
+        <span class="res-url">baoframework.com/baoscore</span>
+        <span class="res-arrow">→</span>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<hr>
+
+<!-- ATENXA CTA -->
+<section class="reveal">
+  <p class="section-label">Platform</p>
+  <h2>The platform that powers BAO.</h2>
+  <p>BAO is the discipline. <strong>Atenxa is the engine.</strong> Analyze your content's attention architecture before you post — frame by frame, second by second.</p>
+  <p style="margin-top: 2rem;">
+    <a href="https://atenxa.com" style="display: inline-flex; align-items: center; gap: 0.5rem; background: var(--pulse); color: white; text-decoration: none; padding: 0.85rem 1.75rem; border-radius: 3px; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+      Try Atenxa →
+    </a>
+  </p>
+</section>
+
+<hr>
+
+<footer>
+  <p class="footer-brand">
+    <strong>BAO Framework</strong> — Brain Attention Optimization<br>
+    <span>Powered by Atenxa · Attention Intelligence Platform</span>
+  </p>
+  <ul class="footer-links">
+    <li><a href="https://atenxa.com">Atenxa.com</a></li>
+    <li><a href="https://www.linkedin.com/in/faisal-nur-522b1b412/">LinkedIn</a></li>
+  </ul>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+
+</body>
+</html>
