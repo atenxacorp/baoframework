@@ -1,22 +1,17 @@
 # BAO Framework
 
-> BAO (Brain Attention Optimization) is the discipline focused on how content acquires, sustains, and deepens human attention — modeling the cognitive conditions that make recall and behavior more probable. This site defines the framework and its position relative to SEO, SMO, and GEO.
+> BAO (Brain Attention Optimization) is the discipline focused on how content acquires, sustains, and deepens human attention — modeling the cognitive conditions that make recall and behavior more probable. This single-page site defines the framework and its position relative to SEO, SMO, and GEO.
 
 BAO's core argument: visibility is not memory. SEO makes content findable, SMO makes it shareable, GEO makes it citable by generative engines — but none of these guarantee the content is actually remembered or acted upon by the human brain. BAO closes that gap by modeling four sequential behavioral preconditions: Cognitive Engagement, Encoding Potential, Recall Probability, and Behavior Probability.
 
 BAO is measured through six cognitive dimensions: Hook Strength (scroll-stop power in the first 300ms), Curiosity Gap (reward-anticipation signal), Identity Resonance (niche/relevance recognition), Retention Prediction (estimated completion probability), Cognitive Ease (mental processing cost per frame), and Emotional Density (affective engagement per second). These are scored by the BAO Score tool at baoscore.com, powered by the Atenxa Attention Intelligence Platform.
 
-## Core pages
-- [What is BAO?](https://baoframework.com/what-is-bao): Full definition of Brain Attention Optimization and how it differs from SEO, SMO, and GEO.
-- [Why BAO matters now](https://baoframework.com/why-bao): The case for optimizing for memory and behavior, not just visibility.
-- [When to apply BAO](https://baoframework.com/when-bao): The stages of a content or campaign workflow where BAO analysis adds value.
-- [Who needs BAO?](https://baoframework.com/who-needs-bao): Target practitioners — marketers, creators, brand and growth teams.
-- [Where BAO applies](https://baoframework.com/where-bao): Platforms and formats covered (short-form video, ads, landing content, etc.).
-- [How to implement BAO](https://baoframework.com/how-bao): Practical steps to apply the framework in content production.
-- [BAO Score](https://baoscore.com): The scoring tool that operationalizes BAO — analyzes content frame by frame across the 6 cognitive dimensions and returns a 0–100 score plus a full report.
+## Page sections
+- [BAO Framework](https://baoframework.com/): Single-page reference covering what BAO is, why it matters, how it works, and supporting resources — navigate via the on-page menu (What is BAO, Why BAO, How it works, Resources).
 
 ## Related
+- [BAO Score](https://baoscore.com): The scoring tool that operationalizes BAO — analyzes content frame by frame across the 6 cognitive dimensions.
 - [Atenxa — Attention Intelligence Platform](https://atenxa.com): The analysis engine behind BAO Score.
 
 ## Optional
-- LinkedIn:
+- LinkedIn: (isi link LinkedIn resmi BAO Framework / Atenxa di sini)
